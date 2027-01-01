@@ -1,0 +1,333 @@
+.vod-player {
+  --u: 2px;
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  padding: 0; max-width: none; margin: 0; overflow: hidden;
+  color: #f2f2f2; background: #000000; font-size: calc(14 * var(--u)); outline: none; cursor: none;
+}
+.vod-player.visible, .vod-player button { cursor: pointer }
+.vod-player video, .vod-avplay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-height: none; margin: 0; object-fit: contain; background: #000000;
+}
+
+.vod-caption-layer {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  transition: bottom 180ms ease;
+}
+.vod-caption-text {
+  display: inline;
+  padding: 0.08em 0.25em;
+  border-radius: 0.12em;
+  white-space: pre-wrap;
+  line-height: 1.28;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.vod-caption-text.is-boxed {
+  display: inline-block;
+  padding: 0.22em 0.55em;
+  border-radius: 0.22em;
+}
+
+.vod-buffering {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.28);
+}
+.vod-buffer-logo { color: #f2f2f2 }
+
+.vod-debug-hud {
+  position: absolute;
+  top: calc(18 * var(--u));
+  left: 2.5%;
+  z-index: 12;
+  padding: calc(8 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: rgba(12, 12, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: calc(11 * var(--u));
+  line-height: 1.45;
+  color: #e4e4ec;
+  pointer-events: none;
+}
+
+.vod-top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 8;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: calc(25 * var(--u)) calc(27 * var(--u)) calc(28 * var(--u));
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+.visible .vod-top-bar { visibility: visible; opacity: 1 }
+.vod-top-logo-wrap { min-width: 0; max-width: calc(180 * var(--u)) }
+.vod-top-logo {
+  display: block;
+  max-width: calc(160 * var(--u));
+  max-height: calc(56 * var(--u));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+.vod-hud-clock {
+  font-size: calc(15 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #f2f2f2;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
+}
+
+.vod-controls {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(64 * var(--u)) 5.2% calc(16.5 * var(--u));
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.76) 100%);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+.visible .vod-controls { visibility: visible; opacity: 1 }
+.visible .vod-controls button, .visible .vod-controls input { pointer-events: auto }
+
+.vod-heading {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: calc(12 * var(--u));
+}
+.vod-title {
+  margin: 0;
+  max-width: 78%;
+  font-size: calc(28 * var(--u));
+  line-height: 1.18;
+  font-weight: 700;
+  color: #f2f2f2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vod-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: calc(7 * var(--u));
+}
+.vod-subtitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: calc(16 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: 1.28;
+  font-weight: 400;
+  color: #f2f2f2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vod-ends-at {
+  flex: none;
+  font-size: calc(14 * var(--u));
+  line-height: 1.28;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #f2f2f2;
+}
+
+.vod-timeline { position: relative; height: calc(12 * var(--u)); margin-top: 0 }
+.vod-timeline input {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  width: 100%; height: 100%; opacity: 0; margin: 0; padding: 0; border: none; cursor: pointer;
+}
+.vod-rail {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  height: calc(4 * var(--u)); border-radius: 99px; background: rgba(242, 242, 242, 0.25); transition: height 140ms ease;
+}
+.vod-rail div { position: absolute; left: 0; top: 0; height: 100%; border-radius: inherit; background: rgba(242, 242, 242, 0.50) }
+.vod-rail div:last-child { background: #f2f2f2 }
+.vod-rail div:last-child::after {
+  content: ''; position: absolute; top: 50%; left: 100%; transform: translate(-50%, -50%);
+  width: 0; height: 0; background: #ffffff; border-radius: 50%; transition: width 140ms ease, height 140ms ease;
+}
+.vod-timeline:focus-within .vod-rail { height: calc(8 * var(--u)) }
+.vod-timeline:focus-within .vod-rail div:last-child { background: #ffffff }
+.vod-timeline:focus-within .vod-rail div:last-child::after { width: calc(14 * var(--u)); height: calc(14 * var(--u)) }
+.vod-time {
+  margin-top: calc(9 * var(--u));
+  display: flex; justify-content: space-between; font-variant-numeric: tabular-nums;
+  font-size: calc(14 * var(--u)); line-height: 1.28; color: #f2f2f2;
+}
+
+.vod-buttons, .vod-transport, .vod-options, .vod-left-options { display: flex; align-items: center }
+.vod-buttons { position: relative; justify-content: center; margin-top: calc(12 * var(--u)) }
+.vod-left-options { position: absolute; left: 0 }
+.vod-transport { justify-content: center }
+.vod-transport > button { margin: 0 calc(3 * var(--u)) }
+.vod-options { position: absolute; right: 0 }
+.vod-options > button { margin-left: calc(10 * var(--u)) }
+.vod-buttons button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: calc(25 * var(--u)); height: calc(25 * var(--u));
+  padding: calc(3.5 * var(--u)); border: 0; border-radius: 50%;
+  background: transparent; color: rgba(242, 242, 242, 0.48);
+}
+.vod-options button, .vod-left-options button { width: calc(24 * var(--u)); height: calc(24 * var(--u)); padding: calc(3 * var(--u)) }
+.vod-buttons button:disabled { opacity: 0.28; cursor: default }
+.vod-buttons svg { width: 100%; height: 100% }
+.vod-buttons button:focus, .tv-pointer .vod-buttons button:hover:enabled {
+  color: #ffffff; background: transparent; outline: none;
+}
+.vod-buttons .vod-play {
+  width: calc(31 * var(--u)); height: calc(31 * var(--u)); padding: calc(6.5 * var(--u));
+  margin: 0 calc(5 * var(--u));
+  color: #08080a; background: rgba(242, 242, 242, 0.50);
+}
+.vod-buttons .vod-play:focus, .tv-pointer .vod-buttons .vod-play:hover:enabled {
+  color: #050506; background: #ffffff; outline: none;
+}
+
+.vod-skip {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 7;
+  padding-bottom: calc(64 * var(--u)); text-align: center; pointer-events: none;
+}
+.vod-skip-badge {
+  display: inline-flex; align-items: center; padding: calc(8 * var(--u)) calc(18 * var(--u));
+  border-radius: 99px; background: rgba(16, 16, 20, 0.85);
+  font-size: calc(18 * var(--u)); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.vod-skip-spin { width: calc(20 * var(--u)); height: calc(20 * var(--u)); margin-right: calc(8 * var(--u)) }
+.vod-skip-spin.is-rev { transform: scaleX(-1) }
+.vod-skip-bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(3 * var(--u)); background: rgba(255, 255, 255, 0.2) }
+.vod-skip-bar > div { height: 100%; background: #ffffff }
+
+/* Smooth animated Skip Intro / Skip Credits / Next Episode pill */
+.vod-timed-prompt {
+  position: absolute;
+  right: 3%;
+  bottom: 7%;
+  z-index: 10;
+  transition: bottom 180ms ease;
+}
+.vod-timed-prompt.is-raised { bottom: calc(148 * var(--u)) }
+.vod-skip-pill {
+  position: relative;
+  overflow: hidden;
+  min-width: calc(156 * var(--u));
+  padding: calc(11 * var(--u)) calc(22 * var(--u));
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  background: rgba(18, 18, 22, 0.84);
+  color: #ffffff;
+  font-size: calc(14 * var(--u));
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+}
+.vod-skip-pill:focus, .tv-pointer .vod-skip-pill:hover:enabled {
+  border-color: #ffffff;
+  outline: none;
+  transform: scale(1.04);
+}
+.vod-skip-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: rgba(255, 255, 255, 0.28);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.vod-skip-pill.is-auto .vod-skip-fill { background: rgba(255, 255, 255, 0.38) }
+.vod-skip-label { position: relative; z-index: 1 }
+
+.vod-backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 15; background: rgba(0, 0, 0, 0.45) }
+.vod-menu {
+  position: absolute; bottom: 4%; right: 2.5%; width: 34%; max-height: 82%; overflow-y: auto;
+  background: #18181b; border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: calc(14 * var(--u)); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75); padding: calc(10 * var(--u));
+}
+.vod-menu::-webkit-scrollbar { display: none }
+.vod-menu h2 { font-size: calc(16 * var(--u)); margin: calc(4 * var(--u)) calc(8 * var(--u)) calc(10 * var(--u)) }
+.vod-menu button {
+  display: flex; align-items: center; width: 100%; text-align: left;
+  font-weight: 500; font-size: calc(13 * var(--u));
+  padding: calc(9 * var(--u)) calc(12 * var(--u)); border: none; border-radius: calc(8 * var(--u));
+  background: transparent; color: #f2f2f2; margin-bottom: calc(2 * var(--u));
+  word-break: break-word;
+}
+.vod-menu button::before { content: ''; width: 1.5em; flex: none }
+.vod-menu button[aria-checked=true]::before { content: '✓' }
+.vod-menu button:focus, .tv-pointer .vod-menu button:hover:enabled { background: #ffffff; color: #08080a; outline: none }
+
+.vod-menu.vod-playback-settings { width: calc(300 * var(--u)); min-width: 240px; max-width: 90% }
+.vod-playback-settings .vod-setting-value, .vod-menu [data-subtitle-delay] .vod-setting-value {
+  margin-left: auto; padding-left: 1em; opacity: 0.72; white-space: nowrap;
+}
+.vod-menu.vod-subtitle-delay { top: 5%; bottom: auto; width: calc(520 * var(--u)); max-width: 94%; left: 50%; right: auto; transform: translateX(-50%) }
+.vod-delay-value { text-align: center; margin: .5em; font-size: 1.4em; font-variant-numeric: tabular-nums }
+.vod-delay-buttons { display: flex; overflow-x: auto; padding: 4px }
+.vod-menu .vod-delay-buttons button { flex: 1 0 auto; width: auto; min-width: 4.4em; justify-content: center; text-align: center; margin-right: .3em; padding: .6em .45em; white-space: nowrap; background: rgba(255, 255, 255, 0.08) }
+.vod-menu .vod-delay-buttons button::before { display: none }
+.vod-delay-hint { margin: .65em; color: rgba(255, 255, 255, 0.7); font-size: .88em; text-align: center }
+.vod-menu.vod-information { width: calc(460 * var(--u)); max-width: 90% }
+.vod-information-rows { margin: 0 0 calc(8 * var(--u)); padding: 4px }
+.vod-information-rows > div { display: flex; align-items: baseline; padding: .45em .65em; border-radius: .3em; border-bottom: 1px solid rgba(255, 255, 255, 0.1) }
+.vod-information-rows > div:focus { outline: 2px solid #ffffff; outline-offset: -2px; background: rgba(255, 255, 255, 0.08) }
+.vod-information-rows dt { flex: 0 0 34%; color: rgba(255, 255, 255, 0.6); font-size: .88em; margin-right: .7em }
+.vod-information-rows dd { flex: 1; min-width: 0; margin: 0; line-height: 1.35; word-break: break-word }
+
+.vod-feedback { position: absolute; top: 5%; left: 2.5%; max-width: 80%; z-index: 16; pointer-events: none }
+.vod-feedback > div { background: rgba(16, 16, 20, 0.9); border-radius: .5em; padding: .5em 1em; font-size: calc(13 * var(--u)) }
+
+.vod-menu.vod-chapters { left: 2.5%; right: 2.5%; width: auto }
+.vod-chapter-row { position: relative; display: flex; overflow-x: auto; padding: 6px; margin-bottom: .5em }
+.vod-chapter-row::-webkit-scrollbar { display: none }
+.vod-menu .vod-chapter-row button {
+  display: block; flex: 0 0 auto; width: calc(190 * var(--u)); min-width: 140px; max-width: 44%;
+  margin-right: .7em; padding: .5em; white-space: normal; background: rgba(255, 255, 255, 0.06);
+}
+.vod-menu .vod-chapter-row button::before { display: none }
+.vod-chapter-row button[aria-checked=true] { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55) }
+.vod-chapter-row button:focus { box-shadow: 0 0 0 3px #ffffff }
+.vod-chapter-row strong { display: block; margin: .4em 0 .15em; font-size: 0.95em; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.vod-chapter-image { position: relative; display: block; padding-bottom: 56.25%; overflow: hidden; border-radius: .35em; background: rgba(255, 255, 255, 0.08) }
+.vod-chapter-image > span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.7; font-size: 0.85em }
+.vod-chapter-image img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover }
+
+.vod-preview {
+  position: absolute; bottom: calc(116 * var(--u)); width: calc(192 * var(--u)); min-width: 110px; max-width: 36%;
+  z-index: 9; transform: translateX(-50%); pointer-events: none; text-align: center; font-size: 14px;
+  background: #18181b; border-radius: .45em; overflow: hidden; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+}
+.vod-preview-frame { position: relative; display: block; height: 0; overflow: hidden }
+.vod-preview.vod-preview-compact { bottom: calc(70 * var(--u)) }
+.vod-preview-progress { height: 3px; background: rgba(255, 255, 255, 0.25) }
+.vod-preview-progress div { height: 100%; background: #ffffff }
+.vod-preview-frame img { position: absolute; max-width: none; margin: 0 }
+.vod-preview > .vod-preview-time { display: block; padding: .35em .5em; font-variant-numeric: tabular-nums }
+
+@keyframes siarr-pulse {
+  0%, 100% { opacity: 0.35 }
+  50% { opacity: 1 }
+}
+.siarr-shimmer { animation: siarr-pulse 1.5s ease-in-out infinite }

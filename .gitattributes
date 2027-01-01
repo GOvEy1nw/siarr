@@ -1,0 +1,13 @@
+* text=auto
+**/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+
+# Preserve checksummed audio sources, licence files and runtime libraries on every OS.
+apps/native/android/audio-source/** -text
+apps/native/android/app/build.gradle text eol=lf
+apps/native/android/app/src/main/java/androidx/media3/decoder/ffmpeg/*.java text eol=lf
+apps/native/android/app/src/main/java/com/siarr/app/SiarrAudioOutput.kt text eol=lf
+apps/native/android/app/src/main/jniLibs/**/*.so binary
+react-native-video-6.20.0.patch text eol=lf

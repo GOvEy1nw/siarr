@@ -1,0 +1,64 @@
+{
+  "media3": "1.12.0-rc02",
+  "personal_revision": "bf757dde98e6198c97b987253686236d8943726a",
+  "personal_aar": "app/libs/lib-decoder-ffmpeg-release.aar",
+  "personal_aar_sha256": "97e2eab38824b92c2cec48befbad8eeca0e959f2c1a6d5cf118a1caefd71a38e",
+  "ffmpeg_revision": "d32b387f2b0a484599d4587d651891f0c63c4238",
+  "ffmpeg_tag": "n9.0",
+  "native_rebuilt_in_this_task": false,
+  "java_recompiled_against_public_media3": true,
+  "ndk_used_by_original_recipe": "r29",
+  "abis": {
+    "armeabi-v7a": {
+      "elf_machine": 40,
+      "sha256": "5617ac17ea013a134c4452d431f01e0e22ba936434a38257b158b0116de31fc3",
+      "input_sha256": "d2aafa8fd395506461ef4e4e4ee39d919f09711d35a1ca47304aec8ee581b0e2"
+    },
+    "arm64-v8a": {
+      "elf_machine": 183,
+      "sha256": "1dacbb12290c6cc9fcc0ddf117f49769da462bd4de9d7c8befae6e25529f5068",
+      "input_sha256": "8674831a8c61326a4537eaa9b66846a52b361c44e031a09a5aebb3d20101d447"
+    },
+    "x86_64": {
+      "elf_machine": 62,
+      "sha256": "0e6b72bb69034072e1256ce8e6b86ca7c69cd862d71f26123ee50de2f0016b48",
+      "input_sha256": "fed2169e555df1d5e4dd9001546de544ad9e94694ffa609a872ec9192f82e61a"
+    }
+  },
+  "files": {
+    "app/build.gradle": "038d90534e28fb3e8e76912568b9bda5ce56348f6a27678f300612a7d2017844",
+    "app/src/main/java/androidx/media3/decoder/ffmpeg/FfmpegAudioDecoder.java": "e228f71f6d8216dfab19cf671f829cb56a411d06f6af38cf6fbcab1aeb12e906",
+    "app/src/main/java/androidx/media3/decoder/ffmpeg/FfmpegAudioRenderer.java": "3965c4c04839e9560fb39548e183dc5f15a6ba02ab954176c7da9705e7c617f0",
+    "app/src/main/java/androidx/media3/decoder/ffmpeg/FfmpegDecoderException.java": "9e73968d0802b2d7f8add911ec4dc5a6e621777e997eca74332e173c5463ad7a",
+    "app/src/main/java/androidx/media3/decoder/ffmpeg/FfmpegLibrary.java": "082a997c85c4164f8b096fbbffab3791f96ac9b5066785d1d5e93ec891239c6f",
+    "app/src/main/java/com/siarr/app/SiarrAudioOutput.kt": "2874490fc732dc40337648c9e3d2c565f1234bb3e66976b052202dc97d63b458",
+    "app/src/main/jniLibs/arm64-v8a/libffmpegJNI.so": "1dacbb12290c6cc9fcc0ddf117f49769da462bd4de9d7c8befae6e25529f5068",
+    "app/src/main/jniLibs/armeabi-v7a/libffmpegJNI.so": "5617ac17ea013a134c4452d431f01e0e22ba936434a38257b158b0116de31fc3",
+    "app/src/main/jniLibs/x86_64/libffmpegJNI.so": "0e6b72bb69034072e1256ce8e6b86ca7c69cd862d71f26123ee50de2f0016b48",
+    "audio-source/assets/siarr-audio/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+    "audio-source/assets/siarr-audio/LICENSE-APACHE-2.0.txt": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+    "audio-source/assets/siarr-audio/LICENSE-PERSONAL-GPL-2.0.txt": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b",
+    "audio-source/assets/siarr-audio/LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+    "audio-source/assets/siarr-audio/NOTICE.txt": "8eee8fa87279fc448567109a882bd4d88b48b49598d5278f4f697a5da37b2e9e",
+    "audio-source/build-config/arm64-v8a/config.h": "bfa33658dfbb7a300b765ca6eb14b9ad31db69e2a9c793dedaaa5b87595b31a5",
+    "audio-source/build-config/arm64-v8a/config.mak": "4964dce2950cbb65f637c87b3f6eac0bf1dc38a8b0fce1e0a22e300fb5d6f711",
+    "audio-source/build-config/arm64-v8a/config_components.h": "461c90ae815fdd9b8b347bc6ee9f6f693c009a97e980d16d0e62d85756dc03ae",
+    "audio-source/build-config/armeabi-v7a/config.h": "85083903c9ffbbee5f96b253ce363510deb56383a584e42b7cb439f67bfb295b",
+    "audio-source/build-config/armeabi-v7a/config.mak": "490d9eafeacb4918109c611d9be866c6ecef4640f960503854b1e11057daff11",
+    "audio-source/build-config/armeabi-v7a/config_components.h": "461c90ae815fdd9b8b347bc6ee9f6f693c009a97e980d16d0e62d85756dc03ae",
+    "audio-source/build-config/x86_64/config.h": "4716319f309c81a284e51d419b354542015a2f331883b7ffb8efbbc55f4a3a60",
+    "audio-source/build-config/x86_64/config.mak": "e7eed937c6441f54de9ee8acd9c59da2151acd7cd36467234b3b51163555ddb5",
+    "audio-source/build-config/x86_64/config_components.h": "461c90ae815fdd9b8b347bc6ee9f6f693c009a97e980d16d0e62d85756dc03ae",
+    "audio-source/check/AudioRouteCheck.kt": "f37cc2be40006e2226c8aedc20694773526a0dab2c0005a2fe6d138af31fe02c",
+    "audio-source/check/check-local.py": "51ed7aacd776ba7f6d0d5d5736ad18dbf2fd84231d5d203bf2074f157ed90adb",
+    "audio-source/check/verify-payload.py": "114aee8038c5103d95bfc9a0c9873424914e7c945467305c7392c1e326b92d64",
+    "audio-source/ffmpeg-jni.pro": "074073cdacaab3863dc5b91a730754dd5a034c5ac3239917d8131d1d93e30095",
+    "audio-source/ffmpeg-n9.0-source.tar.gz": "d65c04d270cf22779dce5a3be22e53c5089fd61284e07b32c218db577e0eb8c2",
+    "audio-source/ffmpeg_jni.cc": "f1c0a29bb8f1a1cbf9e4c4a6694bf246674f73837761ca825a00fa993f80c499",
+    "audio-source/README.md": "18719eb7ce5365da02f4b8e1405d181aeaccb3150f934ce345c8cbefaf4e9c0d",
+    "audio-source/rebuild-native.sh": "aad0c10b42447cf3655afa6829e3fd6a04c184cdac9baffc62fa38ebc2986cff",
+    "audio-source/import-audio.py": "ba376d14ab2fce84b2f3f248e384f1438797d2dee043a5a8f98ed9719d564d7e",
+    "app/src/main/java/com/siarr/app/SiarrDolbyVision.kt": "03f48663b50f66defbef52ec489793535485a6d9c6c9eb0cb1320409eb4b2aae",
+    "app/src/main/java/com/siarr/app/SiarrDolbyFrames.kt": "a8df3606233a199b9ffad8a2757cc3b1a53c892fb54829996b5d7cdb20a479df"
+  }
+}

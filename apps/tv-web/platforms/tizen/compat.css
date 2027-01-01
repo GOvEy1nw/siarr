@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Siarr TV Web — Chromium M63 (Tizen 5.0) & WebOS 4/5 CSS Fallbacks
+   ========================================================================== */
+
+:root { --u: 2px }
+.vod-player { --u: 2px }
+
+@supports not (aspect-ratio: 2 / 3) {
+  .dc-wall-grid > .dc-wall-card {
+    display: block;
+    height: 0;
+    padding-top: 150%;
+  }
+  .dc-wall-grid > .dc-wall-card > .dc-poster-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+  .ltv-preview-stage {
+    height: 290px;
+  }
+}
+
+@supports not (gap: 1px) {
+  .dc-wall-grid { grid-gap: 12px 12px }
+  .qm-pair-grid { grid-gap: 10px }
+  .dc-season-grid { grid-gap: 10px }
+}
+
+.no-flex-gap button:focus,
+.no-flex-gap input:focus,
+.no-flex-gap select:focus {
+  outline: none;
+}
+.no-flex-gap .auth-screen input:focus,
+.no-flex-gap .auth-screen button:focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}

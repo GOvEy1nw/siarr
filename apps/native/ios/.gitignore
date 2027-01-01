@@ -1,0 +1,7 @@
+Pods/
+*.xcworkspace/
+*.xcodeproj/
+.xcode.env*
+*.mobileprovision
+*.p12
+DerivedData/

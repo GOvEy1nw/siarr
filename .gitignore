@@ -1,0 +1,17 @@
+.beads/
+.beads.gate.lock
+.serena/
+node_modules/
+dist/
+coverage/
+*.log
+.env*
+*.keystore
+*.jks
+local.properties
+.gradle/
+.kotlin/
+.cxx/
+build/
+.idea/
+.DS_Store

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext sockets at the OS layer for local/LAN/Tailscale Jellyfin servers
+         and HTTP IPTV providers; MainApplication enforces HTTPS for remote Jellyfin servers. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

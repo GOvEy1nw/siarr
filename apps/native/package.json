@@ -1,0 +1,28 @@
+{
+  "name": "@siarr/native",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "react-native start",
+    "android": "react-native run-android",
+    "ios:prepare": "cd ios && xcodegen generate && RCT_USE_PREBUILT_RNCORE=1 RCT_USE_RN_DEP=1 pod install",
+    "ios": "pnpm run ios:prepare && react-native run-ios",
+    "bundle:ios": "node -e \"require('fs').mkdirSync('build/ios', {recursive:true})\" && react-native bundle --platform ios --dev false --entry-file index.js --bundle-output build/ios/main.jsbundle --assets-dest build/ios"
+  },
+  "dependencies": {
+    "@siarr/playback": "workspace:*",
+    "react": "19.2.4",
+    "react-native": "npm:react-native-tvos@0.83.10-1",
+    "react-native-video": "6.20.0",
+    "react-native-url-polyfill": "^3.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.0.0",
+    "@react-native-community/cli-platform-android": "20.0.0",
+    "@react-native-community/cli-platform-ios": "20.0.0",
+    "@react-native/babel-preset": "0.83.0",
+    "@react-native/metro-config": "0.83.0"
+  }
+}

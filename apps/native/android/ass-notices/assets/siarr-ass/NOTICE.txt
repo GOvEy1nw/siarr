@@ -1,0 +1,16 @@
+Siarr Android native ASS/SSA sidecar rendering
+
+Dependency: io.github.peerless2012:ass-kt:0.5.1
+The cached Maven POM declares MIT License. Its original POM is included here
+as ass-kt-0.5.1.pom for upstream/developer/source attribution. No ass-media or
+additional Media3 dependency/version is introduced by this integration.
+
+The ass-kt AAR supplies libass.so, libasskt.so and libc++_shared.so for ARMv7,
+ARM64, x86 and x86_64. libass and its native font/shaping dependencies have
+their own licenses; the wrapper's MIT declaration is not a blanket license
+for every native component. The primary owns final native-source provenance
+and distribution-notice verification. No external licenses were accepted.
+
+The shared C++ runtime collision is resolved with Android packaging pickFirst;
+the primary must verify the merged APK runtime before release. No existing
+audio-source notices or source files are modified.

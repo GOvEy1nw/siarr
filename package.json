@@ -1,0 +1,26 @@
+{
+  "name": "siarr",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24.3"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test packages/playback/test/*.test.mjs",
+    "start": "pnpm --filter @siarr/native start",
+    "android": "pnpm --filter @siarr/native android",
+    "web": "pnpm --filter @siarr/tv-web dev",
+    "build": "pnpm --filter @siarr/tv-web build",
+    "build:webos": "pnpm --filter @siarr/tv-web build:webos",
+    "build:tizen": "pnpm --filter @siarr/tv-web build:tizen",
+    "package:webos": "pnpm --filter @siarr/tv-web package:webos",
+    "package:tizen": "pnpm --filter @siarr/tv-web package:tizen"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3"
+  }
+}

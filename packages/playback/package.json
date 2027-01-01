@@ -1,0 +1,16 @@
+{
+  "name": "@siarr/playback",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "dependencies": {
+    "@jellyfin/sdk": "1.0.2",
+    "axios": "^1.12.0",
+    "blurhash": "2.0.5",
+    "saxes": "6.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0"
+  }
+}

@@ -1,0 +1,60 @@
+# The TV fork requires one Apple platform per Podfile.
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve("react-native/scripts/react_native_pods.rb", { paths: [process.argv[1]] })',
+  __dir__]).strip
+
+platform :ios, min_ios_version_supported
+inhibit_all_warnings!
+prepare_react_native_project!
+
+target 'Siarr' do
+  config = use_native_modules!
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(installer, config[:reactNativePath], :mac_catalyst_enabled => false)
+
+    # Silence upstream third-party CocoaPods warnings (React Native legacy deprecations,
+    # empty-object libtool warnings, Swift 6 concurrency warnings in Pods) while keeping
+    # all compiler warnings active on our own Siarr app target.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |cfg|
+        cfg.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = 'YES'
+        cfg.build_settings['SWIFT_SUPPRESS_WARNINGS'] = 'YES'
+        cfg.build_settings['OTHER_LIBTOOLFLAGS'] = '$(inherited) -no_warning_for_no_symbols'
+      end
+      target.build_phases.each do |phase|
+        next unless phase.respond_to?(:name) && phase.name&.include?('Replace Hermes')
+        phase.always_out_of_date = '1' if phase.respond_to?(:always_out_of_date=)
+      end
+    end
+
+    # Treat third-party Pods public headers as system headers when imported by Siarr
+    # so missing nullability / legacy deprecation annotations in React-Core headers do not
+    # flood Siarr's own warning diagnostics (our own code keeps full warnings).
+    Dir.glob(File.join(__dir__, 'Pods/Target Support Files/Pods-Siarr/Pods-Siarr.*.xcconfig')).each do |xcconfig_path|
+      content = File.read(xcconfig_path)
+      extra = <<~CFG
+        OTHER_CFLAGS = $(inherited) -isystem "${PODS_ROOT}/Headers/Public" -isystem "${PODS_ROOT}/Headers/Public/React-Core"
+        OTHER_SWIFT_FLAGS = $(inherited) -Xcc -isystem -Xcc "${PODS_ROOT}/Headers/Public" -Xcc -isystem -Xcc "${PODS_ROOT}/Headers/Public/React-Core"
+      CFG
+      unless content.include?('-isystem "${PODS_ROOT}/Headers/Public"')
+        File.write(xcconfig_path, content + "\n" + extra)
+      end
+    end
+
+    # Mark third-party React modulemaps as [system] so Clang explicit module precompilation
+    # does not emit upstream React-Core nullability / legacy deprecation warnings.
+    %w[React-Core React-RCTAppDelegate].each do |pod_name|
+      Dir.glob(File.join(__dir__, "Pods/**/#{pod_name}*.modulemap")).each do |mm_path|
+        next unless File.file?(mm_path) && !File.symlink?(mm_path)
+        mm = File.read(mm_path)
+        updated = mm.sub(/^module\s+(\w+)\s*\{/, 'module \1 [system] {')
+        File.write(mm_path, updated) if updated != mm
+      end
+    end
+  end
+end

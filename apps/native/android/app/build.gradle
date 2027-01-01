@@ -1,0 +1,71 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+react {
+    reactNativeDir = file("../../../../node_modules/react-native")
+    codegenDir = file("../../../../node_modules/@react-native/codegen")
+    cliFile = file("../../../../node_modules/react-native/cli.js")
+    // Hermes is hoisted alongside React Native, outside the app's JS root.
+    def compiler = File.separator == "\\" ? "hermesc.exe" : "hermesc"
+    hermesCommand = file("../../../../node_modules/hermes-compiler/hermesc/%OS-BIN%/$compiler").absolutePath
+    autolinkLibrariesWithApp()
+}
+
+// Metro also imports the shared playback package outside the native app root.
+tasks.withType(com.facebook.react.tasks.BundleHermesCTask).configureEach {
+    inputs.files(fileTree("../../../../packages/playback/src"))
+        .withPropertyName("siarrPlayback")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+android {
+    namespace "com.siarr.app"
+    if (providers.gradleProperty("siarrMpv").orNull == "true") {
+        def runtime = file("../mpv/build/jniLibs")
+        ["arm64-v8a", "armeabi-v7a", "x86_64"].each { abi ->
+            if (!new File(runtime, "$abi/libsiarrmpv.so").exists()) {
+                throw new GradleException("Run mpv/prepare.py first for the optional local MPV build")
+            }
+        }
+        sourceSets.main.jniLibs.srcDir(runtime)
+    }
+    sourceSets.main.assets.srcDir("../audio-source/assets")
+    sourceSets.main.assets.srcDir("../ass-notices/assets")
+    packaging.jniLibs.pickFirsts += "**/libc++_shared.so"
+    buildTypes {
+        release {
+            proguardFiles file("../audio-source/ffmpeg-jni.pro")
+        }
+    }
+    ndkVersion rootProject.ext.ndkVersion
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.siarr.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "0.1.0"
+    }
+}
+
+dependencies {
+    // GuideDatabase and its DAOs are Java so the Android build needs no Kotlin processor plugin.
+    implementation("androidx.room:room-runtime:2.8.4")
+    annotationProcessor("androidx.room:room-compiler:2.8.4")
+    testImplementation("junit:junit:4.13.2")
+    implementation("androidx.media3:media3-ui:${rootProject.ext.media3Version}")
+  implementation("androidx.media3:media3-exoplayer:${rootProject.ext.media3Version}")
+    implementation(files("libs/lib-decoder-av1-release.aar"))
+    implementation("com.suyashbelekar:exoplayerhdrutils:0.4.1") {
+        // Use this app's pinned Media3 and Kotlin versions for the libdovi bridge.
+        transitive = false
+    }
+    implementation("androidx.media3:media3-decoder:${rootProject.ext.media3Version}")
+    implementation("com.facebook.react:react-android")
+    implementation("io.github.peerless2012:ass-kt:0.5.1") {
+        // Keep the application's existing Kotlin runtime; ass-kt uses standard APIs.
+        exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib"
+    }
+    implementation("com.facebook.react:hermes-android")
+}

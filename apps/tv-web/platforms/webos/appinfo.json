@@ -1,0 +1,16 @@
+{
+  "id": "com.siarr.app",
+  "version": "0.1.0",
+  "vendor": "Siarr",
+  "type": "web",
+  "main": "index.html",
+  "title": "Siarr",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "splashBackground": "splash.png",
+  "bgColor": "#050506",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": true,
+  "requiredACG": []
+}

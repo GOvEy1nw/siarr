@@ -1,0 +1,25 @@
+Siarr native audio integration
+
+FFmpeg Media3 decoder/renderer Java and JNI sources:
+Copyright (C) 2016 The Android Open Source Project.
+The supplied JNI header identifies Siarr modifications for AC-3 5.1 encoding,
+stereo downmix and centre channel boost. Original Apache License 2.0 headers
+are retained. See LICENSE-APACHE-2.0.txt.
+
+FFmpeg n9.0, revision d32b387f2b0a484599d4587d651891f0c63c4238:
+Copyright the FFmpeg developers and individual source-file contributors.
+The supplied Media3 JNI build reports LGPL version 2.1 or later;
+GPL, nonfree and version3 build switches are disabled. See COPYING.LGPLv2.1
+and LICENSE.md. Corresponding source, JNI source, build configurations and
+rebuild recipe accompany this integration under android/audio-source.
+These build details apply to the Media3 decoder. Optional local MPV builds
+also include a separate GPL-enabled FFmpeg runtime.
+
+Routing/render-placement reference:
+Personal Siarr SurroundAudioPolicy.kt and PlayerFactory.kt, from revision
+bf757dde98e6198c97b987253686236d8943726a. That repository declares GNU GPLv2
+at its root; see LICENSE-PERSONAL-GPL-2.0.txt. This notice does not change
+the public repository's overall license or waive any source-file terms.
+
+Media3 is pinned separately by the application and declares Apache License 2.0.
+No MPV runtime or MPV dependency is introduced by this audio integration.

@@ -1,0 +1,43 @@
+{
+  "name": "Siarr",
+  "identifier": "com.siarr.source",
+  "subtitle": "Multi-platform Jellyfin client for iOS and iPadOS",
+  "description": "Official SideStore and AltStore source for Siarr, a modern Jellyfin client with direct play, dynamic colour backdrops, Seerr Discover, and KSPlayer-powered Live TV.",
+  "iconURL": "https://raw.githubusercontent.com/GOvEy1nw/siarr/main/apps/native/ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "website": "https://github.com/GOvEy1nw/siarr",
+  "tintColor": "#00A4DC",
+  "apps": [
+    {
+      "name": "Siarr",
+      "bundleIdentifier": "com.siarr.ios",
+      "developerName": "GOvEy1nw",
+      "subtitle": "Modern Jellyfin client with Live TV & Seerr",
+      "localizedDescription": "Fast, self-hosted Jellyfin client for iPhone and iPad featuring unified WebP artwork caching, smooth Bayer-dithered dynamic scenes, split-section search, KSPlayer (Metal) Live TV with EPG, and optional Siarr Manager integration.",
+      "iconURL": "https://raw.githubusercontent.com/GOvEy1nw/siarr/main/apps/native/ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#00A4DC",
+      "category": "entertainment",
+      "screenshots": [
+        "https://raw.githubusercontent.com/GOvEy1nw/siarr/main/docs/screenshots/mobile-library.png",
+        "https://raw.githubusercontent.com/GOvEy1nw/siarr/main/docs/screenshots/mobile-series.png",
+        "https://raw.githubusercontent.com/GOvEy1nw/siarr/main/docs/screenshots/mobile-livetv.png"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "date": "2027-01-01T16:18:00Z",
+          "localizedDescription": "First public release of Siarr for iOS & iPadOS with KSPlayer Live TV, unified artwork caching, smooth dynamic scenes, split search, and built-in GitHub Release update notifications.",
+          "downloadURL": "https://github.com/GOvEy1nw/siarr/releases/download/v0.1.0/siarr-ios.ipa",
+          "size": 19279581,
+          "minOSVersion": "15.1"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Siarr connects to your Jellyfin server on your local network."
+        }
+      }
+    }
+  ],
+  "news": []
+}

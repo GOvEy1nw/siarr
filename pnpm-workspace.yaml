@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+nodeLinker: hoisted
+patchedDependencies:
+  react-native-video@6.20.0: react-native-video-6.20.0.patch
